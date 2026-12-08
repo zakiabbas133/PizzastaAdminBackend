@@ -52,6 +52,19 @@ builder.Services
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowPastizza", policy =>
+    {
+        policy
+            .WithOrigins(
+                "https://admin.pastizza.pk",
+                "https://pastizza.pk"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 
 // =========================================================
 // JWT
