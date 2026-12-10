@@ -1,0 +1,35 @@
+name: Publish ASP.NET Core for Plesk
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Publish project
+        run: dotnet publish -c Release -o ./publish
+
+      - name: Create ZIP
+        run: |
+          cd publish
+          zip -r ../Plesk-Publish.zip .
+
+      - name: Upload publish ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Plesk-Publish
+          path: Plesk-Publish.zip
+          retention-days: 7
